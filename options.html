@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Configurações · Cerol Car Consignação</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        max-width: 640px;
+        font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        background: #1f2430;
+        color: #f5f5f5;
+      }
+      h1 {
+        font-size: 18px;
+        color: #ff6b6b;
+        margin-top: 0;
+      }
+      button.voltar {
+        background: #2c3140;
+        color: #cfd3dc;
+        margin-bottom: 16px;
+      }
+      h2 {
+        font-size: 14px;
+        color: #cfd3dc;
+        margin-bottom: 4px;
+      }
+      p.ajuda {
+        font-size: 12px;
+        color: #a7acb8;
+        margin-top: 0;
+      }
+      section {
+        margin-bottom: 28px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #333a4a;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        color: #a7acb8;
+        margin-bottom: 4px;
+        margin-top: 12px;
+      }
+      input[type="text"],
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        background: #2c3140;
+        color: #f5f5f5;
+        border: 1px solid #3a4150;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 13px;
+        font-family: inherit;
+      }
+      textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 12px;
+      }
+      th {
+        text-align: left;
+        color: #a7acb8;
+        font-weight: 600;
+        padding: 4px 6px;
+      }
+      td {
+        padding: 4px 6px;
+      }
+      td input,
+      td select {
+        width: 100%;
+        box-sizing: border-box;
+        background: #2c3140;
+        color: #f5f5f5;
+        border: 1px solid #3a4150;
+        border-radius: 6px;
+        padding: 5px 7px;
+        font-size: 12px;
+      }
+      button.abrir {
+        background: transparent;
+        color: #6bb6ff;
+        padding: 4px 8px;
+      }
+      .criterio-card {
+        background: #262b38;
+        border: 1px solid #333a4a;
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      .criterio-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px 10px;
+      }
+      .criterio-grid .campo {
+        display: flex;
+        flex-direction: column;
+      }
+      .criterio-grid label {
+        margin: 0 0 3px 0;
+      }
+      .criterio-grid input,
+      .criterio-grid select {
+        width: 100%;
+        box-sizing: border-box;
+        background: #2c3140;
+        color: #f5f5f5;
+        border: 1px solid #3a4150;
+        border-radius: 6px;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+      .criterio-grid .campo-check {
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        align-self: end;
+        padding-bottom: 6px;
+      }
+      .criterio-grid .campo-check label {
+        margin: 0;
+        color: #cfd3dc;
+      }
+      .criterio-grid .campo-check input {
+        width: auto;
+      }
+      .acoes-criterio {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .acoes-criterio button {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+      .acoes-criterio .abrir {
+        background: #253044;
+        color: #6bb6ff;
+        border: 1px solid #35507a;
+      }
+      .acoes-criterio .abrir-olx {
+        color: #c9a7ff;
+        border-color: #67439b;
+      }
+      .acoes-criterio .remover {
+        background: transparent;
+        color: #ff8a8a;
+      }
+      button {
+        border: none;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        background: #333a4a;
+        color: #f5f5f5;
+      }
+      button.principal {
+        background: #ff6b6b;
+        color: #1f2430;
+        margin-top: 20px;
+      }
+      button.remover {
+        background: transparent;
+        color: #ff8a8a;
+        padding: 4px 8px;
+      }
+      #status-salvo {
+        margin-left: 10px;
+        font-size: 12px;
+        color: #34d399;
+      }
+      #integracao-central {
+        margin-bottom: 28px;
+        padding: 20px;
+        border: 1px solid #384355;
+        border-radius: 14px;
+        background: #252d3b;
+      }
+      #integracao-central h2 {
+        margin: 0 0 9px;
+        color: #f7f9ff;
+        font-size: 16px;
+      }
+      #integracao-central > .ajuda { line-height: 1.6; }
+      .ambiente-oficial {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 13px 14px;
+        margin: 18px 0;
+        background: #1d2634;
+        border: 1px solid #384355;
+        border-radius: 10px;
+      }
+      .ambiente-oficial div { display: flex; flex-direction: column; gap: 5px; }
+      .ambiente-rotulo { font-size: 11px; color: #aab6ca; }
+      .ambiente-oficial strong { font-size: 14px; color: #f8faff; }
+      .ambiente-destino { font-size: 11px; color: #aab6ca; }
+      .campo-chave { display: flex; gap: 8px; align-items: stretch; }
+      #integracao-central .campo-chave input {
+        min-width: 0;
+        flex: 1;
+        box-sizing: border-box;
+        border: 1px solid #49566c;
+        border-radius: 8px;
+        background: #1d2634;
+        color: #fff;
+        font: inherit;
+        font-size: 13px;
+        padding: 11px 12px;
+      }
+      .campo-chave button { flex-shrink: 0; border: 1px solid #49566c; background: transparent; }
+      #integracao-central .ajuda-passo { margin: 8px 0 0; }
+      .acoes-conexao { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .acoes-conexao button { margin: 0; min-height: 38px; }
+      .acoes-conexao button.principal { margin-top: 0; background: #ff6b6b; color: #1f2430; }
+      .acoes-conexao #desvincular-central { border: 1px solid #465165; background: transparent; }
+      #integracao-central button:disabled { opacity: .55; cursor: not-allowed; }
+      #estado-central {
+        margin: 16px 0 0;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #414b5d;
+        background: #1d2634;
+        color: #cad5e3;
+        line-height: 1.5;
+      }
+      #estado-central[data-status="conectado"] { border-color: #326d60; color: #a3ebce; }
+      #estado-central[data-status="erro"] { border-color: #9c5154; color: #ffc4c8; }
+      button:focus-visible, input:focus-visible { outline: 2px solid #89b9ff; outline-offset: 2px; }
+      @media (max-width: 480px) {
+        body { padding: 16px; }
+        #integracao-central { padding: 16px; }
+        .acoes-conexao button { flex: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <button id="btn-voltar" class="voltar" type="button">← Voltar para a lista</button>
+    <h1>Cerol Car · Configurações da extensão</h1>
+
+    <section id="integracao-central">
+      <h2>Conexão com a Central de Consignação</h2>
+      <p class="ajuda">Vincule sua conta para sincronizar anúncios e atividades com a equipe. A chave é pessoal, válida por 30 dias e não entra no backup.</p>
+      <div class="ambiente-oficial" aria-label="Ambiente de conexão: Produção">
+        <div>
+          <span class="ambiente-rotulo">Ambiente de conexão</span>
+          <strong>Cerol Car · Produção</strong>
+        </div>
+        <span class="ambiente-destino">Painel oficial</span>
+      </div>
+      <label for="chave-central">Chave de conexão individual</label>
+      <div class="campo-chave">
+        <input type="password" id="chave-central" autocomplete="off" spellcheck="false" placeholder="Cole a chave gerada no dashboard" />
+        <button type="button" id="mostrar-chave-central" aria-pressed="false" aria-label="Mostrar chave">Mostrar</button>
+      </div>
+      <p class="ajuda ajuda-passo">No painel, abra <strong>Consignação → Integração da extensão → Gerar chave</strong>.</p>
+      <div class="acoes-conexao">
+        <button type="button" class="principal" id="vincular-central">Conectar minha conta</button>
+        <button type="button" id="desvincular-central">Desconectar</button>
+      </div>
+      <p id="estado-central" class="ajuda" role="status" aria-live="polite" data-status="desconectado">Não conectado.</p>
+    </section>
+    <section>
+      <h2>Dados de contato</h2>
+      <p class="ajuda">
+        Usados nas mensagens, na coluna "Capturado por" e para preencher o formulário "Fale com o vendedor" quando o
+        anúncio não tem botão de telefone. O e-mail e o telefone são os de retorno da loja (para o dono do carro te
+        responder).
+      </p>
+      <label for="nome-usuario">Nome</label>
+      <input type="text" id="nome-usuario" placeholder="Nome identificado pelo dashboard" />
+      <label for="email-contato">E-mail de contato</label>
+      <input type="text" id="email-contato" placeholder="contato@cerolcar.com.br" />
+      <label for="telefone-contato">Telefone / WhatsApp de contato</label>
+      <input type="text" id="telefone-contato" placeholder="(48) 90000-0000" />
+    </section>
+
+    <section>
+      <h2>Mensagem-modelo de WhatsApp</h2>
+      <p class="ajuda">
+        Use {{remetente}}, {{marca}}, {{modelo}} e {{ano}} — a extensão preenche automaticamente antes de abrir o
+        WhatsApp. Você sempre confere e envia manualmente, nada é enviado sozinho.
+      </p>
+      <textarea id="mensagem-template"></textarea>
+    </section>
+
+    <section>
+      <h2>Mensagem do formulário "Fale com o vendedor"</h2>
+      <p class="ajuda">
+        Usada para preencher o campo de mensagem do formulário do anúncio quando não há telefone. Placeholders:
+        {{remetente}}, {{marca}}, {{modelo}}, {{ano}}, {{telefoneContato}}. Você sempre revisa antes de enviar — nada é
+        enviado automaticamente.
+      </p>
+      <textarea id="mensagem-formulario"></textarea>
+    </section>
+
+    <section>
+      <h2>Primeira mensagem do chat da OLX</h2>
+      <p class="ajuda">
+        Use {{marca}}, {{modelo}} e {{ano}}. A primeira abordagem pergunta apenas se o veículo continua disponível; ela
+        não apresenta a equipe como consignadora nem inicia a proposta antes da resposta. Você sempre confere e envia manualmente.
+      </p>
+      <textarea id="mensagem-olx"></textarea>
+    </section>
+
+    <section>
+      <h2>Primeira mensagem do Facebook Marketplace</h2>
+      <p class="ajuda">
+        Use {{marca}}, {{modelo}} e {{ano}}. A extensão apenas substitui o texto no campo de mensagem do anúncio;
+        você sempre confere e clica em enviar manualmente.
+      </p>
+      <textarea id="mensagem-marketplace"></textarea>
+    </section>
+
+    <section>
+      <h2>Mensagem de reativação do Facebook</h2>
+      <p class="ajuda">
+        Usada pelo botão <strong>Preparar reativação</strong> no chat. Use {{veiculo}} e {{remetente}}. A extensão só preenche o campo; você revisa e envia manualmente.
+      </p>
+      <textarea id="mensagem-reativacao-facebook"></textarea>
+    </section>
+
+    <section>
+      <h2>Critérios de compra / buscas rápidas</h2>
+      <p class="ajuda">
+        Cada critério destaca os anúncios compatíveis, incluindo a faixa de quilometragem quando informada, e abre buscas filtradas no Webmotors ou na OLX. Estado pode ser
+        a sigla (SC) ou o nome (Santa Catarina). A cidade é aplicada no Webmotors; na OLX, a busca usa o estado porque
+        o site organiza cidades em regiões próprias.
+      </p>
+      <div id="lista-criterios"></div>
+      <button id="btn-add-criterio" type="button">+ Adicionar critério</button>
+    </section>
+
+    <button class="principal" id="btn-salvar" type="button">Salvar configurações</button>
+    <span id="status-salvo"></span>
+
+    <script src="common.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

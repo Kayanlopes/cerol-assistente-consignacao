@@ -1,0 +1,685 @@
+/* Estilos injetados nas páginas do Webmotors pela extensão de consignação */
+
+#cerol-consignacao-painel {
+  position: fixed;
+  top: 96px;
+  right: 20px;
+  z-index: 2147483647;
+  background: #1f2430;
+  color: #f5f5f5;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  width: 260px;
+  line-height: 1.4;
+  isolation: isolate;
+  pointer-events: auto !important;
+}
+
+#cerol-consignacao-painel .cerol-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+#cerol-consignacao-painel h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff6b6b;
+}
+
+#cerol-consignacao-painel .cerol-tools {
+  display: flex;
+  gap: 6px;
+}
+
+/* botões de mover/fixar: pequenos, quadrados, sobrescrevem o estilo dos botões grandes */
+#cerol-consignacao-painel .cerol-tools button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border-radius: 6px;
+  background: #2c3140;
+  color: #cfd3dc;
+}
+
+#cerol-consignacao-painel .cerol-btn-mover {
+  cursor: grab;
+  touch-action: none;
+}
+
+#cerol-consignacao-painel .cerol-tools button.ativo {
+  background: #6bb6ff;
+  color: #08243f;
+}
+
+#cerol-consignacao-painel .cerol-tools button svg {
+  width: 15px;
+  height: 15px;
+}
+
+#cerol-consignacao-painel .cerol-btn-recarregar {
+  cursor: pointer;
+  font-size: 19px;
+  line-height: 1;
+}
+
+#cerol-consignacao-painel .cerol-resumo {
+  margin-bottom: 10px;
+  color: #cfd3dc;
+}
+
+#cerol-consignacao-painel button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 10px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto !important;
+}
+
+#cerol-consignacao-painel button svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+#cerol-consignacao-painel .cerol-btn-telefone {
+  background: #6bb6ff;
+  color: #08243f;
+}
+
+#cerol-consignacao-painel .cerol-btn-salvar {
+  background: #ff6b6b;
+  color: #1f2430;
+}
+
+#cerol-consignacao-painel .cerol-btn-salvar:disabled {
+  background: #6b7280;
+  color: #d1d5db;
+  cursor: default;
+}
+
+#cerol-consignacao-painel .cerol-btn-whatsapp {
+  background: #ffffff;
+  color: #075e54;
+}
+
+#cerol-consignacao-painel .cerol-btn-formulario {
+  background: #f5c451;
+  color: #3d2f04;
+}
+
+#cerol-consignacao-painel .cerol-btn-reativar {
+  background: #8b5cf6;
+  color: #fff;
+}
+
+#cerol-consignacao-painel .cerol-btn-confirmar-reativacao {
+  background: transparent;
+  border: 1px solid #8b5cf6;
+  color: #c4b5fd;
+}
+
+#cerol-consignacao-painel .cerol-btn-whatsapp:disabled {
+  background: #3a4150;
+  color: #8a90a0;
+  cursor: not-allowed;
+}
+
+/* desativado: o logo verde ficaria apagado, então neutralizamos pra cinza */
+#cerol-consignacao-painel .cerol-btn-whatsapp:disabled svg path {
+  fill: #8a90a0;
+}
+
+#cerol-consignacao-painel .cerol-aviso {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #a7acb8;
+}
+
+#cerol-consignacao-painel .cerol-status {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#cerol-consignacao-painel .cerol-status.novo {
+  color: #34d399;
+}
+
+#cerol-consignacao-painel .cerol-status.duplicado {
+  color: #fbbf24;
+}
+
+.cerol-destaque-card {
+  outline: 3px solid #ff6b6b !important;
+  outline-offset: 2px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.cerol-destaque-selo {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: #ff6b6b;
+  color: #1f2430;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  z-index: 999;
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Indicadores locais da lista do Messenger. Eles mostram somente o estado
+   acompanhado pela extensão neste perfil do Chrome; não salvam lead algum. */
+.cerol-consignacao-indicador-chat {
+  position: fixed;
+  z-index: 2147483646;
+  min-width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-sizing: border-box;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+  color: #fff;
+  font: 700 9px/12px -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  text-align: center;
+  font-style: normal;
+  pointer-events: none;
+}
+
+.cerol-consignacao-indicador-enviado { background: #22c55e; }
+.cerol-consignacao-indicador-reativado { background: #8b5cf6; }
+.cerol-consignacao-indicador-pendente {
+  min-width: 22px;
+  height: 16px;
+  line-height: 12px;
+  padding: 0 3px;
+  background: #ef4444;
+}
+
+/* Painel de referência de mercado nas páginas de busca. */
+#cerol-mercado-painel {
+  position: fixed;
+  top: 96px;
+  right: 20px;
+  z-index: 2147483646;
+  width: 300px;
+  max-height: calc(100vh - 190px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #5a6478 transparent;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  background: #1f2430;
+  color: #f5f5f5;
+  box-shadow: 0 10px 30px rgba(0,0,0,.32);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px) scale(.985);
+  transform-origin: top right;
+  transition: opacity .14s ease, transform .14s ease, visibility .14s ease;
+}
+
+#cerol-mercado-painel.cerol-mercado-aberto {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+#cerol-mercado-painel::-webkit-scrollbar {
+  width: 7px;
+}
+
+#cerol-mercado-painel::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 10px 0;
+}
+
+#cerol-mercado-painel::-webkit-scrollbar-thumb {
+  background: #5a6478;
+  border: 2px solid #1f2430;
+  border-radius: 999px;
+}
+
+#cerol-mercado-painel::-webkit-scrollbar-thumb:hover {
+  background: #778197;
+}
+
+#cerol-mercado-painel .cerol-mercado-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#cerol-mercado-painel .cerol-mercado-marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#cerol-mercado-painel .cerol-mercado-marca img {
+  display: block;
+  width: 92px;
+  height: 26px;
+  object-fit: contain;
+  object-position: left center;
+  flex: 0 0 auto;
+}
+
+#cerol-mercado-painel .cerol-mercado-marca span {
+  color: #cfd3dc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#cerol-mercado-painel .cerol-mercado-fechar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #2c3140;
+  color: #cfd3dc;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#cerol-mercado-painel .cerol-mercado-conteudo {
+  display: grid;
+  gap: 9px;
+}
+
+#cerol-mercado-painel .cerol-mercado-conteudo > strong {
+  font-size: 15px;
+}
+
+#cerol-mercado-painel .cerol-mercado-conteudo > span {
+  color: #a7acb8;
+}
+
+#cerol-mercado-painel .cerol-mercado-carro {
+  color: #cfd3dc;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#cerol-mercado-painel .cerol-avaliador {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 11px;
+  padding: 11px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 11px;
+  background: rgba(255,255,255,.045);
+}
+
+#cerol-mercado-painel .cerol-avaliador-titulo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #f5f5f5;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+#cerol-mercado-painel .cerol-avaliador-campos {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 7px;
+}
+
+#cerol-mercado-painel .cerol-avaliador-campos label {
+  display: grid;
+  gap: 4px;
+  color: #a7acb8;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+#cerol-mercado-painel .cerol-avaliador-campos input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 7px 8px;
+  border: 1px solid #454d5f;
+  border-radius: 7px;
+  outline: none;
+  background: #181d27;
+  color: #fff;
+  font: 600 11px/1.2 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+#cerol-mercado-painel .cerol-avaliador-campos input:focus {
+  border-color: #ff6b6b;
+}
+
+#cerol-mercado-painel .cerol-avaliador-btn {
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: #ff6b6b;
+  color: #1f2430;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#cerol-mercado-painel .cerol-avaliador-resultado {
+  display: grid;
+  gap: 3px;
+  padding-top: 1px;
+  color: #8f98aa;
+  font-size: 9px;
+}
+
+#cerol-mercado-painel .cerol-avaliador-resultado.calculado {
+  padding: 9px;
+  border-radius: 8px;
+  background: #2c3140;
+}
+
+#cerol-mercado-painel .cerol-avaliador-resultado.calculado > span {
+  color: #a7acb8;
+  font-size: 9px;
+}
+
+#cerol-mercado-painel .cerol-avaliador-resultado.calculado > strong {
+  color: #fff;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+#cerol-mercado-painel .cerol-avaliador-resultado small {
+  color: #8f98aa;
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+#cerol-mercado-painel .cerol-avaliador-resultado.aviso {
+  color: #f5c451;
+}
+
+#cerol-mercado-painel .cerol-mercado-principal {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: #2c3140;
+}
+
+#cerol-mercado-painel .cerol-mercado-principal .cerol-mercado-label {
+  color: #a7acb8;
+  font-size: 11px;
+}
+
+#cerol-mercado-painel .cerol-mercado-principal strong {
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+}
+
+#cerol-mercado-painel .cerol-mercado-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+#cerol-mercado-painel .cerol-mercado-card {
+  display: grid;
+  gap: 3px;
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.055);
+  color: #a7acb8;
+  font-size: 10px;
+}
+
+#cerol-mercado-painel .cerol-mercado-card strong {
+  color: #f5f5f5;
+  font-size: 12px;
+}
+
+#cerol-mercado-painel .cerol-mercado-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+#cerol-mercado-painel .cerol-mercado-info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  border: 1px solid #737b8e;
+  border-radius: 50%;
+  color: #cbd5e1;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: help;
+  outline: none;
+}
+
+#cerol-mercado-painel .cerol-mercado-info::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 7px);
+  right: -8px;
+  z-index: 2147483647;
+  width: 220px;
+  box-sizing: border-box;
+  padding: 8px 9px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 8px;
+  background: #101520;
+  color: #f5f5f5;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-3px);
+  transition: opacity .12s ease, transform .12s ease, visibility .12s ease;
+  pointer-events: none;
+}
+
+#cerol-mercado-painel .cerol-mercado-info:hover::after,
+#cerol-mercado-painel .cerol-mercado-info:focus::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#cerol-mercado-painel .cerol-mercado-faixas-titulo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 1px;
+  color: #d8dbe2;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#cerol-mercado-painel .cerol-mercado-faixas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+#cerol-mercado-painel .cerol-mercado-faixa {
+  display: grid;
+  gap: 3px;
+  padding: 9px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 9px;
+  background: rgba(255,255,255,.04);
+}
+
+#cerol-mercado-painel .cerol-mercado-faixa span {
+  color: #a7acb8;
+  font-size: 10px;
+}
+
+#cerol-mercado-painel .cerol-mercado-faixa strong {
+  color: #f5f5f5;
+  font-size: 13px;
+}
+
+#cerol-mercado-painel .cerol-mercado-faixa small {
+  color: #7f8798;
+  font-size: 9px;
+}
+
+#cerol-mercado-painel .cerol-mercado-quebra {
+  color: #8f98aa;
+  font-size: 9px;
+}
+
+#cerol-mercado-painel .cerol-mercado-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: #d8dbe2;
+  font-size: 11px;
+}
+
+#cerol-mercado-painel .cerol-mercado-meta > span,
+#cerol-mercado-painel .cerol-mercado-nota-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+#cerol-mercado-painel .cerol-mercado-meta strong {
+  color: #f5f5f5;
+  font-size: 11px;
+}
+
+#cerol-mercado-painel .cerol-mercado-nota {
+  color: #9399a8;
+  font-size: 10px;
+}
+.cerol-mercado-selo {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  z-index: 998;
+  padding: 3px 8px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.24);
+  font: 800 10px/1.2 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  pointer-events: none;
+}
+
+.cerol-mercado-selo.abaixo {
+  background: #34d399;
+  color: #052e24;
+}
+
+.cerol-mercado-selo.medio {
+  background: #f5c451;
+  color: #3d2f04;
+}
+
+.cerol-mercado-selo.acima {
+  background: #ff6b6b;
+  color: #351010;
+}
+
+#cerol-mercado-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  background: #1f2430;
+  color: #ff6b6b;
+  box-shadow: 0 8px 24px rgba(0,0,0,.32);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+}
+
+#cerol-mercado-fab:hover {
+  transform: scale(1.06);
+  box-shadow: 0 10px 28px rgba(0,0,0,.38);
+}
+
+#cerol-mercado-fab:active {
+  cursor: grabbing;
+  transform: scale(.98);
+}
+
+#cerol-mercado-fab.ativo {
+  background: #ff6b6b;
+  color: #1f2430;
+}
+
+#cerol-mercado-fab svg {
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  #cerol-mercado-painel {
+    top: auto;
+    right: 10px;
+    bottom: 76px;
+    width: min(300px, calc(100vw - 20px));
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform-origin: bottom right;
+  }
+}

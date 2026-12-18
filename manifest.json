@@ -1,0 +1,131 @@
+{
+  "manifest_version": 3,
+  "name": "Cerol Car - Assistente de Consignação",
+  "version": "1.8.2",
+  "description": "Ajuda a capturar e organizar anúncios do Webmotors, OLX e Facebook Marketplace durante a prospecção de carros para consignação.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Cerol Car - Consignação",
+    "default_popup": "lista.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self';"
+  },
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.webmotors.com.br/*",
+    "https://*.olx.com.br/*",
+    "https://*.facebook.com/*",
+    "https://*.messenger.com/*",
+    "https://dashboard.kayancassariego.com.br/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/logo-cerol-branca.svg"
+      ],
+      "matches": [
+        "https://www.webmotors.com.br/*",
+        "https://*.olx.com.br/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.webmotors.com.br/comprar/*"
+      ],
+      "js": [
+        "icons.js",
+        "common.js",
+        "content-listing.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.webmotors.com.br/carros*",
+        "https://www.webmotors.com.br/motos*",
+        "https://*.olx.com.br/*"
+      ],
+      "js": [
+        "icons.js",
+        "common.js",
+        "content-search.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.olx.com.br/*"
+      ],
+      "js": [
+        "icons.js",
+        "common.js",
+        "content-olx.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.webmotors.com.br/minha-conta/chat*",
+        "https://*.olx.com.br/chat*",
+        "https://chat.olx.com.br/*",
+        "https://*.facebook.com/messages*",
+        "https://*.facebook.com/marketplace/inbox*",
+        "https://*.facebook.com/marketplace/you/inbox*",
+        "https://*.messenger.com/*"
+      ],
+      "js": [
+        "icons.js",
+        "common.js",
+        "content-chat.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.facebook.com/marketplace/*"
+      ],
+      "js": [
+        "icons.js",
+        "common.js",
+        "content-facebook.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

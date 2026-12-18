@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cálculo Gestauto · Cerol Car</title>
+  <link rel="stylesheet" href="gestauto.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <img src="icons/logo-cerol-branca.svg" alt="Cerol Car" />
+      <div>
+        <h1>Cálculo Gestauto</h1>
+        <p>Enquadre o veículo e calcule os planos do parceiro.</p>
+      </div>
+    </header>
+
+    <section class="card documento">
+      <div class="card-title">
+        <div>
+          <h2>Preencher pelo documento</h2>
+          <p>Envie CRLV em PDF ou imagem para tentar identificar os dados automaticamente.</p>
+        </div>
+        <span class="badge">Opcional</span>
+      </div>
+      <label class="upload" id="upload-area" for="documento">
+        <span class="upload-icon">↑</span>
+        <span><strong>Selecionar ou arrastar documento</strong><small>Solte aqui um PDF, JPG, PNG ou WEBP</small></span>
+      </label>
+      <input id="documento" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" hidden />
+      <div id="documento-status" class="status" hidden></div>
+    </section>
+    <section class="card">
+      <div class="card-title">
+        <div>
+          <h2>Veículo</h2>
+          <p>Revise os dados antes de calcular.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <label>Marca
+          <select id="marca"><option value="">Selecione</option></select>
+        </label>
+        <label>Modelo
+          <select id="modelo" disabled><option value="">Selecione a marca</option></select>
+        </label>
+      </div>
+
+      <div class="grid grid-2">
+        <label>Versão
+          <input id="versao" type="text" placeholder="Ex.: Sport HPE 2.4 4x4 Automático" />
+        </label>
+        <label>Ano/modelo
+          <input id="ano-modelo" type="number" inputmode="numeric" min="1900" max="2100" placeholder="Ex.: 2022" />
+        </label>
+      </div>
+      <div id="idade-aviso" class="idade-aviso" hidden></div>
+
+      <div class="grid grid-3">
+        <label>Categoria Gestauto
+          <select id="categoria">
+            <option value="">Automática</option>
+            <option value="nacional">Nacional</option>
+            <option value="especial">Especial</option>
+            <option value="premium">Premium</option>
+            <option value="luxo">Luxo</option>
+          </select>
+        </label>
+        <label>Combustível
+          <select id="combustivel">
+            <option value="">Selecione</option>
+            <option value="gasolina">Gasolina</option>
+            <option value="flex">Flex</option>
+            <option value="etanol">Etanol</option>
+            <option value="diesel">Diesel</option>
+            <option value="hibrido">Híbrido</option>
+            <option value="eletrico">Elétrico</option>
+          </select>
+        </label>
+        <label>Câmbio
+          <select id="cambio">
+            <option value="">Selecione</option>
+            <option value="manual">Manual</option>
+            <option value="automatico">Automático</option>
+          </select>
+        </label>
+      </div>
+      <div id="enquadramento" class="enquadramento">Selecione marca e modelo.</div>
+    </section>
+    <section class="card">
+      <div class="card-title">
+        <div>
+          <h2>Configuração do cálculo</h2>
+          <p>Os acréscimos seguem a tabela comercial enviada.</p>
+        </div>
+      </div>
+      <div class="segmented" role="group" aria-label="Vigência">
+        <button type="button" class="ativo" data-anos="1">1 ano</button>
+        <button type="button" data-anos="2">2 anos</button>
+      </div>
+      <label class="check">
+        <input id="assistencia" type="checkbox" />
+        <span>Adicionar Assistência 24 horas <strong>+ R$ 199</strong></span>
+      </label>
+      <button id="calcular" class="principal" type="button">Calcular planos Gestauto</button>
+      <div id="erro" class="erro" hidden></div>
+    </section>
+
+    <section id="resultado" class="resultado" hidden>
+      <div class="resultado-header">
+        <div>
+          <span class="eyebrow">Resultado</span>
+          <h2 id="resultado-veiculo"></h2>
+          <p id="resultado-regra"></p>
+        </div>
+        <span id="resultado-categoria" class="pill"></span>
+      </div>
+      <div id="planos" class="planos"></div>
+      <div id="acrescimos" class="acrescimos"></div>
+      <p class="nota">Valores sugeridos são os da tabela comercial fornecida. Acréscimos estão aplicados ao custo Gestauto.</p>
+    </section>
+  </main>
+
+  <script src="vendor/tesseract/tesseract.min.js"></script>
+  <script src="gestauto-data.js"></script>
+  <script type="module" src="gestauto.js"></script>
+</body>
+</html>

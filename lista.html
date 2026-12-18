@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cerol Car · Consignação</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        min-width: 480px;
+        max-width: 100%;
+        font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        background: #1f2430;
+        color: #f5f5f5;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-bottom: 1px solid #333a4a;
+      }
+      header h1 {
+        font-size: 15px;
+        margin: 0;
+        color: #ff6b6b;
+      }
+      header .contador {
+        font-size: 12px;
+        color: #a7acb8;
+      }
+      .acoes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 16px;
+        border-bottom: 1px solid #333a4a;
+      }
+      .buscas {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-bottom: 1px solid #333a4a;
+      }
+      .buscas .rotulo {
+        font-size: 12px;
+        color: #a7acb8;
+      }
+      .buscas button {
+        background: #253044;
+        color: #6bb6ff;
+        border: 1px solid #35507a;
+        padding: 5px 10px;
+        font-size: 12px;
+        border-radius: 14px;
+      }
+      .filtros {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-bottom: 1px solid #333a4a;
+      }
+      .filtros input[type="text"] {
+        flex: 1;
+        min-width: 180px;
+        background: #2c3140;
+        color: #f5f5f5;
+        border: 1px solid #3a4150;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+      .filtros select {
+        background: #2c3140;
+        color: #f5f5f5;
+        border: 1px solid #3a4150;
+        border-radius: 6px;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+      .filtros .check {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        color: #cfd3dc;
+      }
+      button {
+        border: none;
+        border-radius: 8px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        background: #333a4a;
+        color: #f5f5f5;
+      }
+      button.principal {
+        background: #ff6b6b;
+        color: #1f2430;
+      }
+      button.gestauto {
+        background: #32b75c;
+        color: #071b0e;
+      }
+      .tabela-wrap {
+        max-height: 480px;
+        overflow: auto;
+        padding: 0 16px 16px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 6px 8px;
+        border-bottom: 1px solid #2c3140;
+        white-space: nowrap;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #1f2430;
+        color: #a7acb8;
+        font-weight: 600;
+      }
+      a {
+        color: #6bb6ff;
+      }
+      .whats-icone {
+        display: inline-flex;
+        vertical-align: middle;
+      }
+      .whats-icone svg {
+        width: 17px;
+        height: 17px;
+      }
+      .btn-excluir {
+        background: transparent;
+        color: #ff8a8a;
+        padding: 2px 6px;
+        margin-left: 8px;
+        display: inline-flex;
+        vertical-align: middle;
+        cursor: pointer;
+      }
+      .btn-excluir svg {
+        width: 16px;
+        height: 16px;
+      }
+      select {
+        background: #2c3140;
+        color: #f5f5f5;
+        border: 1px solid #3a4150;
+        border-radius: 6px;
+        padding: 3px 6px;
+        font-size: 12px;
+      }
+      .vazio {
+        padding: 24px 16px;
+        color: #a7acb8;
+        font-size: 13px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Cerol Car · Consignação</h1>
+      <div class="contador" id="contador"></div>
+    </header>
+    <div class="acoes">
+      <button class="principal" id="btn-abrir-aba">Abrir em aba cheia</button>
+      <button id="btn-exportar">Exportar CSV</button>
+      <button id="btn-exportar-backup">Exportar backup</button>
+      <button id="btn-importar-backup">Importar backup</button>
+      <input id="arquivo-backup" type="file" accept="application/json,.json" hidden />
+      <button class="gestauto" id="btn-gestauto">Cálculo Gestauto</button>
+      <button id="btn-opcoes">Configurações</button>
+    </div>
+    <div class="buscas" id="buscas-rapidas"></div>
+    <div class="filtros">
+      <input type="text" id="filtro-busca" placeholder="Buscar marca, modelo, vendedor ou cidade..." />
+      <select id="filtro-status">
+        <option value="__todos">Todos os status</option>
+        <option value="">Sem status</option>
+        <option value="Contatado">Contatado</option>
+        <option value="Sem resposta">Sem resposta</option>
+        <option value="Consignado">Consignado</option>
+      </select>
+      <select id="filtro-tipo">
+        <option value="__todos">Loja e Particular</option>
+        <option value="PF">Só Particular</option>
+        <option value="PJ">Só Loja</option>
+      </select>
+      <label class="check"><input type="checkbox" id="filtro-com-telefone" /> Só com telefone</label>
+      <button id="btn-limpar-filtros">Limpar</button>
+    </div>
+    <div class="tabela-wrap" id="tabela-wrap">
+      <div class="vazio" id="vazio">Nenhum anúncio salvo ainda. Navegue pelo Webmotors e use o botão "Salvar para consignação".</div>
+      <table id="tabela" style="display: none">
+        <thead>
+          <tr>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Ano</th>
+            <th>KM</th>
+            <th>Preço</th>
+            <th>Cidade/UF</th>
+            <th>Vendedor</th>
+            <th>Tipo</th>
+            <th>Telefone</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <script src="icons.js"></script>
+    <script src="common.js"></script>
+    <script src="lista.js"></script>
+  </body>
+</html>
